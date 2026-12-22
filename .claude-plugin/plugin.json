@@ -1,0 +1,6 @@
+{
+  "name": "catch-odd-ones-out",
+  "version": "1.0.0",
+  "description": "Finds unused, duplicate and risky skills, plugins and MCP servers in your Claude, and helps you clean them up safely.",
+  "license": "MIT"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "odd-ones-out",
+  "owner": { "name": "Catch Odd Ones Out" },
+  "plugins": [
+    {
+      "name": "catch-odd-ones-out",
+      "source": "./",
+      "description": "Finds unused, duplicate and risky skills, plugins and MCP servers in your Claude, and helps you clean them up safely."
+    }
+  ]
+}
