@@ -18,6 +18,7 @@ This only reads files. To include one project, add `--project "<folder>"`.
 
 Then explain it in plain language, keeping it short:
 
+- the short version, from the "AT A GLANCE" part at the top
 - what the skill list costs, from the "WHAT IT COSTS" part
 - anything under Risky, Duplicates and Unused
 - the suggestions, with the reason for each
