@@ -2,6 +2,30 @@
 
 Finds the skills, plugins and MCP servers that are cluttering up your Claude.
 
+The report starts with a short summary. This is a real one:
+
+```
+AT A GLANCE
+  Installed:             71
+  Not used:              29 (about 3,636 tokens of descriptions)
+  Look-alikes:           1
+  Serious warning signs: 0
+  Consider removing:     plugin: video-shotcraft
+```
+
+It asks before it changes anything, and you can undo it. Free, and not made by Anthropic.
+
+## Try it once, without installing
+
+Paste this into Claude Code on your computer:
+
+```
+Download https://github.com/prashantsyyk-beep/catch-odd-ones-out into a temporary folder, run its scan.py, and tell me what's cluttering up my Claude. Don't change anything.
+```
+
+It has to be Claude Code, because the report reads files on your computer. The Claude
+website and phone app can't do that.
+
 ## Install it in Claude Code
 
 Type these two lines in Claude Code, one at a time:
@@ -16,7 +40,7 @@ Start a new chat, then ask: "What's cluttering up my Claude?"
 You need [Python](https://www.python.org/downloads/) 3.9 or newer. On Windows, type
 `python` instead of `python3` in the commands below.
 
-## Run it without installing
+## Run it yourself in a terminal
 
 Download this repo and open a terminal in its folder:
 

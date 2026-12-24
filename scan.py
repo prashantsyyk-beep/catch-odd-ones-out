@@ -479,11 +479,35 @@ def print_cost(items, listing):
     print()
 
 
+def print_summary(items, since, pairs):
+    """The short version, before the full tables."""
+    flags = [f for i in items for f in i["flags"]]
+    serious = sum(f["type"] == "risk" and f["level"] == "serious" for f in flags)
+    unused = [i for i in items if any(f["type"] == "unused" for f in i["flags"])]
+    remove = [name for name, group in make_units(items)
+              if suggest(group, is_new, can_judge(since))[0] == "CONSIDER REMOVING"]
+    print("AT A GLANCE")
+    print("  Installed:             %d" % len(items))
+    if can_judge(since):
+        print("  Not used:              %d (about %s tokens of descriptions)" % (
+            len(unused), format(sum(i["always_tokens"] or 0 for i in unused), ",")))
+    else:
+        print("  Not used:              can't tell yet, not enough chat history")
+    print("  Look-alikes:           %d" % len(pairs))
+    print("  Serious warning signs: %d" % serious)
+    if remove:
+        more = " and %d more" % (len(remove) - 3) if len(remove) > 3 else ""
+        print("  Consider removing:     %s%s" % (", ".join(remove[:3]), more))
+    print("  Not used leaves out anything that arrived in the last %d days.\n"
+          "  The details are below.\n" % NEW_DAYS)
+
+
 def print_report(items, since, pairs, listing):
     print("\nCATCH ODD ONES OUT - what's installed in your Claude\n")
     if not items:
         print("Nothing found.")
         return
+    print_summary(items, since, pairs)
     groups = {}
     for item in items:
         groups.setdefault(item["source"], []).append(item)
